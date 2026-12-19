@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Us ❤️ Rasmalai</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: #17051b;
+    color: white;
+}
+
+/* PAGE SYSTEM */
+.page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    background: radial-gradient(circle, #70215e, #15061c 80%);
+    animation: fade .4s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* HOME */
+#home {
+    background: #17051b;
+}
+
+/* BACKGROUND IMAGE */
+.home-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 1;
+}
+
+/* VISIBLE LEFT MENU */
+.home-menu {
+    position: absolute;
+    z-index: 50;
+    left: 1%;
+    top: 20%;
+    width: 14%;
+    height: 46%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.home-menu button {
+    width: 100%;
+    height: 12%;
+    min-height: 25px;
+    border: 1px solid #ff75d6;
+    border-radius: 30px;
+    background: rgba(65, 0, 45, 0.78);
+    color: #ffd6f3;
+    font-family: Georgia, serif;
+    font-size: clamp(8px, 1.4vw, 15px);
+    cursor: pointer;
+    box-shadow: 0 0 10px #ff42bd;
+    text-shadow: 0 0 8px #ff42bd;
+    padding: 2px;
+}
+
+.home-menu button:hover {
+    background: #ff42bd;
+    color: white;
+    box-shadow: 0 0 25px #ff42bd;
+    transform: scale(1.04);
+}
+
+/* CONTINUE BUTTON OVER CLOUD */
+.continue-btn {
+    position: absolute;
+    z-index: 60;
+    left: 40%;
+    top: 80%;
+    width: 20%;
+    height: 12%;
+    border: 1px solid #ff75d6;
+    border-radius: 40px;
+    background: rgba(65, 0, 45, 0.45);
+    color: #ffd6f3;
+    font-family: Georgia, serif;
+    font-size: clamp(10px, 2vw, 18px);
+    text-shadow: 0 0 10px #ff42bd;
+    box-shadow: 0 0 15px #ff42bd;
+    cursor: pointer;
+}
+
+.continue-btn:hover {
+    background: rgba(255, 66, 189, 0.65);
+}
+
+/* OTHER PAGE CONTENT */
+.content {
+    width: 85%;
+    max-width: 750px;
+    max-height: 82%;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 25px;
+    background: rgba(40, 7, 38, 0.92);
+    border: 1px solid #ff90d8;
+    box-shadow: 0 0 30px #ff42bd;
+}
+
+h1 {
+    color: #ffb5e8;
+    font-size: clamp(30px, 7vw, 60px);
+    text-shadow: 0 0 20px #ff42bd;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #ffb5e8;
+    font-size: clamp(25px, 6vw, 42px);
+    text-shadow: 0 0 15px #ff42bd;
+    margin-bottom: 25px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* NEXT BUTTON */
+.next-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: #ff42bd;
+    color: white;
+    border: 1px solid #ff9ade;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff42bd;
+}
+
+.next-btn:hover {
+    transform: scale(1.05);
+    background: #ff79d6;
+}
+
+/* GALLERY */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 130px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid pink;
+    box-shadow: 0 0 15px #ff42bd;
+}
+
+/* LOVE LETTER */
+.letter {
+    background: #ffe1f2;
+    color: #53123f;
+    padding: 25px;
+    border-radius: 15px;
+    font-size: 17px;
+    line-height: 1.9;
+    text-align: left;
+}
+
+/* SURPRISE */
+.gift-btn {
+    background: #ff42bd;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 25px;
+    font-size: 17px;
+    margin-top: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff42bd;
+}
+
+/* PHONE SCREEN */
+@media(max-width:600px) {
+    .home-menu {
+        left: 1%;
+        top: 20%;
+        width: 14%;
+        height: 46%;
+    }
+
+    .home-menu button {
+        font-size: 8px;
+        min-height: 22px;
+        padding: 1px;
+    }
+
+    .continue-btn {
+        left: 40%;
+        top: 80%;
+        width: 20%;
+        height: 12%;
+        font-size: 10px;
+    }
+
+    .content {
+        width: 80%;
+        margin-left: 45px;
+        padding: 20px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    .gallery img {
+        width: 90px;
+        height: 120px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+<div class="page active" id="home">
+
+    <!-- YOUR COMPLETE BACKGROUND -->
+    <img src="romantic-bg.png" class="home-bg" alt="Forever Us">
+
+    <!-- VISIBLE MENU ON TOP OF IMAGE -->
+    <div class="home-menu">
+
+        <button onclick="showPage(0)">⌂ Home ♡</button>
+
+        <button onclick="showPage(1)">♡ Story</button>
+
+        <button onclick="showPage(2)">▣ Memories</button>
+
+        <button onclick="showPage(3)">☆ Why I Love You</button>
+
+        <button onclick="showPage(4)">🎁 Surprise</button>
+
+        <button onclick="showPage(5)">✉ Love Letter</button>
+
+        <button onclick="showPage(6)">∞ Always</button>
+
+    </div>
+
+    <!-- TAP TO CONTINUE -->
+    <button class="continue-btn" onclick="showPage(1)">
+        Tap to Continue ♡
+    </button>
+
+</div>
+
+<!-- OUR STORY -->
+<div class="page" id="story">
+
+    <div class="content">
+        <h2>Our Little Story 💗</h2>
+
+        <p>
+            27 August 2024... ❤️
+            <br><br>
+            The day our beautiful story began.
+            <br><br>
+            Out of billions of people in this world,
+            somehow I found you.
+            <br><br>
+            And if I could choose again,
+            I would still choose you.
+            Every single time. ♾️
+        </p>
+    </div>
+
+    <button class="next-btn" onclick="showPage(2)">Next ➜</button>
+</div>
+
+<!-- MEMORIES -->
+<div class="page" id="memories">
+
+    <div class="content">
+        <h2>Our Memories 📸</h2>
+
+        <p>
+            Every picture of you is a memory
+            I want to keep forever. ❤️
+        </p>
+
+        <div class="gallery">
+            <img src="her1.jpg" alt="Memory">
+            <img src="us2.jpg" alt="Memory">
+            <img src="her2.jpg" alt="Memory">
+        </div>
+    </div>
+
+    <button class="next-btn" onclick="showPage(3)">Next ➜</button>
+</div>
+
+<!-- WHY I LOVE YOU -->
+<div class="page" id="love">
+
+    <div class="content">
+        <h2>Why I Love You 💕</h2>
+
+        <p>
+            Your smile. 🌸
+            <br>
+            Your voice. 🥹
+            <br>
+            Your cute little moods. 😂
+            <br>
+            The way you make my days brighter.
+            <br>
+            The way you make distance feel smaller.
+            <br><br>
+            And everything that makes you YOU.
+            <br><br>
+            I love all of it. ❤️
+        </p>
+    </div>
+
+    <button class="next-btn" onclick="showPage(4)">Next ➜</button>
+</div>
+
+<!-- SURPRISE -->
+<div class="page" id="surprise">
+
+    <div class="content">
+        <h2>A Little Surprise 🎁</h2>
+
+        <p>
+            If I could teleport right now,
+            I'd appear beside you,
+            hug you tightly,
+            and never let go. 🥹
+        </p>
+
+        <button class="gift-btn" onclick="openGift()">
+            Open Your Gift 💗
+        </button>
+
+        <p id="giftText" style="margin-top:25px"></p>
+    </div>
+
+    <button class="next-btn" onclick="showPage(5)">Next ➜</button>
+</div>
+
+<!-- LOVE LETTER -->
+<div class="page" id="letter">
+
+    <div class="content">
+        <h2>A Letter From My Heart 💌</h2>
+
+        <div class="letter">
+            My dearest Kakul,
+            <br><br>
+            Sometimes I wish distance didn't exist.
+            I wish I could hug you on your bad days
+            and see your smile whenever I miss you.
+            <br><br>
+            But until that day comes,
+            I'll keep choosing you.
+            Through every difficult day,
+            every argument, and every beautiful moment.
+            <br><br>
+            You're my favourite person,
+            my Rasmalai,
+            and my sweetest happiness.
+            <br><br>
+            I love you endlessly. ❤️
+        </div>
+    </div>
+
+    <button class="next-btn" onclick="showPage(6)">Next ➜</button>
+</div>
+
+<!-- FOREVER -->
+<div class="page" id="forever">
+
+    <div class="content">
+        <h1>Us. Always. ♾️</h1>
+
+        <p>
+            Different places.
+            <br>
+            Same sky.
+            <br>
+            Same love.
+            <br>
+            One beautiful story.
+            <br><br>
+            And this story?
+            <br>
+            It's never ending. ❤️
+            <br><br>
+            🐰 💗 🐧
+        </p>
+    </div>
+
+    <button class="next-btn" onclick="showPage(0)">
+        Back to Beginning 💗
+    </button>
+</div>
+
+<script>
+const pageIDs = [
+    "home",
+    "story",
+    "memories",
+    "love",
+    "surprise",
+    "letter",
+    "forever"
+];
+
+function showPage(index) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageIDs[index]).classList.add("active");
+}
+
+function openGift() {
+    document.getElementById("giftText").innerHTML =
+        "You are my favourite person, my sweetest happiness, " +
+        "and my forever. I love you, my little angry bird! ❤️🌸";
+}
+</script>
+
+</body>
+</html>
